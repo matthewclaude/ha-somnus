@@ -4,6 +4,31 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - unreleased
+
+### Added
+
+- Temperature sensors per side in use: **Water temperature** (from the pad's
+  `current_t`) and **Target temperature** (from `target_t`), in °C with device
+  class temperature and state class measurement, so Home Assistant keeps
+  history graphs and long-term statistics for them. Water temperature is
+  *unknown* until the pad's first reading after power-up. One Bed gets two
+  sensors, Dual Sides four.
+- Repairs notice "Can't reach the Somnus pad" (warning) when the pad has been
+  unreachable for more than 60 minutes in a row, including from Home Assistant
+  startup. It points to **Enable Local API** and the **Device Local IP
+  Address** on the Somnus app's Local API screen and is removed automatically
+  on the first successful poll. Shorter outages never raise it.
+
+### Changed
+
+- Dual Sides: the sides are now named **Side A** and **Side B**, as in the
+  Somnus app, instead of Side 1 and Side 2. Only display names change: unique
+  IDs are unchanged, so existing installs keep their entity IDs (such as
+  `climate.somnus_side_1`) and history. New installs get `..._side_a` /
+  `..._side_b` entity IDs. Side A is assumed to be the API's `side0`; this is
+  not yet confirmed by a dual-zone owner.
+
 ## [0.1.1] - unreleased
 
 ### Changed

@@ -17,8 +17,8 @@ async def test_dual_alerts(
     """Water low per side and the pad error flag."""
     mock_pad(aioclient_mock, load_fixture("state_dual_alerts.json"))
     await setup_entry(hass, dual_entry)
-    assert hass.states.get("binary_sensor.somnus_side_1_water_low").state == "off"
-    assert hass.states.get("binary_sensor.somnus_side_2_water_low").state == "on"
+    assert hass.states.get("binary_sensor.somnus_side_a_water_low").state == "off"
+    assert hass.states.get("binary_sensor.somnus_side_b_water_low").state == "on"
     error = hass.states.get("binary_sensor.somnus_pad_error")
     assert error.state == "on"
     assert error.attributes["device_class"] == "problem"

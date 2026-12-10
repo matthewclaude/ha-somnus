@@ -61,25 +61,45 @@
   },
   "entity": {
     "climate": {
-      "side_1": {
-        "name": "Side 1"
+      "side_a": {
+        "name": "Side A"
       },
-      "side_2": {
-        "name": "Side 2"
+      "side_b": {
+        "name": "Side B"
       }
     },
     "binary_sensor": {
       "water_low": {
         "name": "Water low"
       },
-      "side_1_water_low": {
-        "name": "Side 1 water low"
+      "side_a_water_low": {
+        "name": "Side A water low"
       },
-      "side_2_water_low": {
-        "name": "Side 2 water low"
+      "side_b_water_low": {
+        "name": "Side B water low"
       },
       "pad_error": {
         "name": "Pad error"
+      }
+    },
+    "sensor": {
+      "water_temperature": {
+        "name": "Water temperature"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      },
+      "side_a_water_temperature": {
+        "name": "Side A water temperature"
+      },
+      "side_a_target_temperature": {
+        "name": "Side A target temperature"
+      },
+      "side_b_water_temperature": {
+        "name": "Side B water temperature"
+      },
+      "side_b_target_temperature": {
+        "name": "Side B target temperature"
       }
     }
   },
@@ -89,6 +109,12 @@
     },
     "command_failed": {
       "message": "The pad did not accept the command: {error}"
+    }
+  },
+  "issues": {
+    "pad_unreachable": {
+      "title": "Can't reach the Somnus pad",
+      "description": "Home Assistant has not been able to reach the Somnus pad at {host}:{port} for more than an hour, so its entities are unavailable.\n\nIn the Somnus app, tap the menu in the top-right corner, then **Advanced**, then **Local API**. Check that **Enable Local API** is on and that the **Device Local IP Address** matches {host}. If the address has changed, open the Somnus integration in Home Assistant and choose **Reconfigure**. Also check that the pad is powered and on the same network.\n\nThis notice goes away by itself as soon as Home Assistant reaches the pad again."
     }
   }
 }

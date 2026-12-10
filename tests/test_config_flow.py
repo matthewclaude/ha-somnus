@@ -158,7 +158,7 @@ async def test_options_switch_to_dual(
     # side0 keeps its unique_id (and so its entity_id and history); side1 is new.
     assert sorted(hass.states.async_entity_ids("climate")) == [
         "climate.somnus",
-        "climate.somnus_side_2",
+        "climate.somnus_side_b",
     ]
 
     result = await hass.config_entries.options.async_init(single_entry.entry_id)

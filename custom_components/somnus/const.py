@@ -32,5 +32,10 @@ TEMP_STEP_C: Final = 1.0
 MIN_TEMP_F: Final = 54.0
 MAX_TEMP_F: Final = 108.0
 
+# Repairs: tell the user once the pad has been unreachable this long, so
+# short outages (Wi-Fi blips, pad restarts) never raise an issue.
+ISSUE_UNREACHABLE: Final = "pad_unreachable"
+UNREACHABLE_ISSUE_AFTER: Final = timedelta(minutes=60)
+
 MANUFACTURER: Final = "Somnus"
 MODEL: Final = "Somnus Pad"

@@ -80,7 +80,8 @@ async def async_setup_entry(
     coordinator = entry.runtime_data
     if coordinator.dual:
         async_add_entities(
-            [SomnusClimate(coordinator, SIDE_0, "side_1"), SomnusClimate(coordinator, SIDE_1, "side_2")]
+            # Side A / Side B, as the Somnus app labels them (side0 = A is assumed).
+            [SomnusClimate(coordinator, SIDE_0, "side_a"), SomnusClimate(coordinator, SIDE_1, "side_b")]
         )
     else:
         # One Bed: a single entity driving side0 only; never write side1.

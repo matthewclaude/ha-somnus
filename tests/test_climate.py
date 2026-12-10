@@ -287,13 +287,13 @@ async def test_command_failure_raises(
 async def test_dual_zone_two_entities(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, dual_entry
 ) -> None:
-    """Dual Sides: Side 1 (side0) and Side 2 (side1) with their own state."""
+    """Dual Sides: Side A (side0) and Side B (side1) with their own state."""
     mock_pad(aioclient_mock, load_fixture("state_dual_alerts.json"))
     await setup_entry(hass, dual_entry)
-    s1 = hass.states.get("climate.somnus_side_1")
-    s2 = hass.states.get("climate.somnus_side_2")
-    assert s1.attributes["friendly_name"] == "Somnus Side 1"
-    assert s2.attributes["friendly_name"] == "Somnus Side 2"
+    s1 = hass.states.get("climate.somnus_side_a")
+    s2 = hass.states.get("climate.somnus_side_b")
+    assert s1.attributes["friendly_name"] == "Somnus Side A"
+    assert s2.attributes["friendly_name"] == "Somnus Side B"
     assert (s1.state, s1.attributes["temperature"], s1.attributes["current_temperature"]) == (
         "heat_cool",
         19.0,
@@ -308,7 +308,7 @@ async def test_dual_zone_two_entities(
 
 @pytest.mark.parametrize(
     ("entity_id", "side_key"),
-    [("climate.somnus_side_1", "side0"), ("climate.somnus_side_2", "side1")],
+    [("climate.somnus_side_a", "side0"), ("climate.somnus_side_b", "side1")],
 )
 async def test_dual_bodies_per_side(
     hass: HomeAssistant,

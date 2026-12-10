@@ -26,8 +26,8 @@ async def async_setup_entry(
     entities: list[BinarySensorEntity] = [SomnusErrorSensor(coordinator)]
     if coordinator.dual:
         entities += [
-            SomnusWaterLowSensor(coordinator, SIDE_0, "side_1_water_low"),
-            SomnusWaterLowSensor(coordinator, SIDE_1, "side_2_water_low"),
+            SomnusWaterLowSensor(coordinator, SIDE_0, "side_a_water_low"),
+            SomnusWaterLowSensor(coordinator, SIDE_1, "side_b_water_low"),
         ]
     else:
         entities.append(SomnusWaterLowSensor(coordinator, SIDE_0, "water_low"))

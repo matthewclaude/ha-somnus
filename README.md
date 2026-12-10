@@ -61,9 +61,14 @@ One device, **Somnus**, with:
 
 | Entity | One Bed | Dual Sides |
 |---|---|---|
-| Climate (on/off, target and current water temperature) | `climate.somnus` | `climate.somnus_side_1`, `climate.somnus_side_2` |
+| Climate (on/off, target and current water temperature) | `climate.somnus` | `climate.somnus_side_a`, `climate.somnus_side_b` |
+| Water temperature (sensor, °C) | `sensor.somnus_water_temperature` | `sensor.somnus_side_a_water_temperature`, `sensor.somnus_side_b_water_temperature` |
+| Target temperature (sensor, °C) | `sensor.somnus_target_temperature` | `sensor.somnus_side_a_target_temperature`, `sensor.somnus_side_b_target_temperature` |
 | Water low (binary sensor, problem) | one | one per side |
 | Pad error (binary sensor, problem) | one | one |
+
+Entity IDs above are what a new install gets. Installs from before 0.1.2 keep
+the entity IDs they already have (see [Side A and Side B](#one-bed-vs-dual-sides)).
 
 - **On/off** uses the climate modes **Heat/Cool** (on) and **Off**. The pad heats
   or cools the water toward one target, so there is no separate heat or cool
@@ -74,6 +79,11 @@ One device, **Somnus**, with:
   108 °F as 42.2 °C).
 - **Current temperature** is empty until the pad has its first reading after
   power-up.
+- **Temperature sensors**: the water temperature and the target temperature
+  also come as separate sensors, so Home Assistant keeps proper history graphs
+  and long-term statistics for them. They follow Home Assistant's unit setting
+  (shown in °F if Home Assistant is set to Fahrenheit). The water temperature
+  sensor shows *unknown* until the pad's first reading after power-up.
 - The pad is polled every 30 seconds, and again right after each command. If
   the pad is unreachable, its entities show as unavailable until it is back.
 
@@ -85,12 +95,29 @@ Assistant whether the pad is in One Bed or Dual Sides mode.
 - **One Bed**: one climate entity, which controls the whole pad. Home Assistant
   only ever sends commands for `side0`, as the API documentation requires; the
   pad copies them to the other side.
-- **Dual Sides**: two climate entities. **Side 1** is the API's `side0` and
-  **Side 2** is `side1`. Which of those is your left or right has not been
-  confirmed on a real dual-zone pad, so rename them once you know.
+- **Dual Sides**: two of each per-side entity, named **Side A** and **Side
+  B** as in the Somnus app. **Side A** is assumed to be the API's `side0` and
+  **Side B** `side1`; this has not yet been confirmed on a real dual-zone pad.
+  If yours turn out the other way round, please open an issue, and rename the
+  entities in Home Assistant in the meantime.
+
+Before 0.1.2 the two sides were called **Side 1** and **Side 2**. Only the
+display names changed: existing entities keep their entity IDs (for example
+`climate.somnus_side_1`) and their history. New installs get IDs such as
+`climate.somnus_side_a`.
 
 Choosing Dual Sides on a pad that is set to One Bed can turn on or change both
 sides at once. Keep the setting the same as in the Somnus app.
+
+## Repairs notice
+
+If Home Assistant cannot reach the pad for more than an hour without a break,
+**Settings → Repairs** shows "Can't reach the Somnus pad". It asks you to check
+in the Somnus app (top-right menu → **Advanced** → **Local API**) that **Enable
+Local API** is on and that the **Device Local IP Address** matches the address
+Home Assistant uses. The notice goes away by itself on the first successful
+poll. Shorter outages, such as a Wi-Fi blip or the pad restarting, never raise
+it; the entities just show as unavailable until the pad is back.
 
 ## Diagnostics
 
