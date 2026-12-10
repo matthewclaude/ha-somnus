@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.1.1] - unreleased
 
+### Changed
+
+- Setup instructions now point to the Local API screen in the Somnus app,
+  which shows the pad's **Device Local IP Address** and **Port**: the README
+  and the setup and reconfigure dialogs say to copy both from there, instead
+  of looking up the address in the router. The "Can't connect" and "not a
+  Somnus pad's Local API" errors now say to check **Enable Local API** and the
+  **Device Local IP Address** on that screen. The README notes that a Port
+  changed in the app must also be entered in Home Assistant (with
+  **Reconfigure** after setup). Text only; no code changes.
+
 ### Fixed
 
 - Home Assistant 2026.11 no longer logs "SomnusClimate provides the deprecated

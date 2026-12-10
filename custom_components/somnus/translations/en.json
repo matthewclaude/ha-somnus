@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect to your Somnus pad",
-        "description": "Turn on Local API in the Somnus app first, then enter the pad's address on your network.",
+        "description": "In the Somnus app, open the Local API screen and switch on Enable Local API. The Device Local IP Address and Port to enter here are shown on that same screen.",
         "data": {
           "host": "Host",
           "port": "Port",
@@ -17,6 +17,7 @@
       },
       "reconfigure": {
         "title": "Change the pad's address",
+        "description": "The pad's IP address and port are shown on the Local API screen in the Somnus app, as Device Local IP Address and Port.",
         "data": {
           "host": "Host",
           "port": "Port"
@@ -28,8 +29,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Can't connect to the pad. Check the address and port, and that the pad is powered and on the same network.",
-      "invalid_response": "Something answered at this address, but it is not a Somnus pad's Local API. Make sure Local API is turned on in the Somnus app.",
+      "cannot_connect": "Can't connect to the pad. On the Local API screen in the Somnus app, check that Enable Local API is on and that the Device Local IP Address and Port match what you entered. Also check that the pad is powered and on the same network.",
+      "invalid_response": "Something answered at this address, but it is not a Somnus pad's Local API. On the Local API screen in the Somnus app, check that Enable Local API is on and that the Device Local IP Address matches the address you entered.",
       "unknown": "Unexpected error. See the Home Assistant log."
     },
     "abort": {
