@@ -101,3 +101,5 @@ reports.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+*Made for Sunday.*
