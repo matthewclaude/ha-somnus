@@ -13,15 +13,62 @@ from homeassistant.const import ATTR_TEMPERATURE, PRECISION_TENTHS, UnitOfTemper
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util.unit_conversion import TemperatureConverter
 
 from .api import SomnusError, SomnusSide
-from .const import DOMAIN, MAX_TEMP_C, MIN_TEMP_C, SIDE_0, SIDE_1, TEMP_STEP_C
+from .const import (
+    DOMAIN,
+    MAX_TEMP_C,
+    MAX_TEMP_F,
+    MIN_TEMP_C,
+    MIN_TEMP_F,
+    SIDE_0,
+    SIDE_1,
+    TEMP_STEP_C,
+)
 from .coordinator import SomnusConfigEntry, SomnusCoordinator
 from .entity import SomnusEntity
 
 PARALLEL_UPDATES = 1
 
 ATTR_HVAC_MODE = "hvac_mode"
+
+# Home Assistant 2026.11 renamed the climate temperature API to native_*
+# (the old names stop working in 2027.11). Older releases only read the old
+# names, so there a bridge serves them from the native ones. On 2026.11+ the
+# bridge is left out of the class entirely, so HA sees no deprecated member.
+HAS_NATIVE_TEMPERATURE_API = hasattr(ClimateEntity, "native_temperature_unit")
+
+
+class _PreNativeTemperatureBridge:
+    """For Home Assistant before 2026.11 only: old names -> native ones."""
+
+    _attr_native_temperature_unit: str
+    native_current_temperature: float | None
+    native_target_temperature: float | None
+
+    @property
+    def native_temperature_unit(self) -> str:
+        """Unit the entity reports temperatures in."""
+        return self._attr_native_temperature_unit
+
+    @property
+    def temperature_unit(self) -> str:
+        """Pre-2026.11 name of native_temperature_unit."""
+        return self.native_temperature_unit
+
+    @property
+    def current_temperature(self) -> float | None:
+        """Pre-2026.11 name of native_current_temperature."""
+        return self.native_current_temperature
+
+    @property
+    def target_temperature(self) -> float | None:
+        """Pre-2026.11 name of native_target_temperature."""
+        return self.native_target_temperature
+
+
+_BRIDGE: tuple[type, ...] = () if HAS_NATIVE_TEMPERATURE_API else (_PreNativeTemperatureBridge,)
 
 
 async def async_setup_entry(
@@ -40,14 +87,13 @@ async def async_setup_entry(
         async_add_entities([SomnusClimate(coordinator, SIDE_0, None)])
 
 
-class SomnusClimate(SomnusEntity, ClimateEntity):
+class SomnusClimate(SomnusEntity, *_BRIDGE, ClimateEntity):
     """One side of the pad (or the whole pad in One Bed mode)."""
 
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    # The pad works in Celsius; HA converts for display and service calls.
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_precision = PRECISION_TENTHS
     _attr_target_temperature_step = TEMP_STEP_C
-    _attr_min_temp = MIN_TEMP_C
-    _attr_max_temp = MAX_TEMP_C
     # The pad heats or cools water toward one set point, so HEAT_COOL + OFF.
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT_COOL]
     _attr_supported_features = (
@@ -77,14 +123,39 @@ class SomnusClimate(SomnusEntity, ClimateEntity):
         return HVACMode.HEAT_COOL if self._state.is_on else HVACMode.OFF
 
     @property
-    def current_temperature(self) -> float | None:
-        """Water temperature; None until the pad has a first reading."""
+    def native_current_temperature(self) -> float | None:
+        """Water temperature in Celsius; None until the pad has a first reading."""
         return self._state.current_t
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float:
         """Target temperature in Celsius."""
         return self._state.target_t
+
+    def _fahrenheit_ui(self) -> bool:
+        return self.hass.config.units.temperature_unit == UnitOfTemperature.FAHRENHEIT
+
+    # min_temp / max_temp are in the native unit (Celsius). In Celsius the
+    # limits are 12-42 C. In Fahrenheit they are the Somnus app's 54-108 F,
+    # stated here as their exact Celsius equivalents so HA shows 54 and 108
+    # and accepts both ends; the pad gets 12.2 and 42.2 C, inside 12.0-42.3.
+    @property
+    def min_temp(self) -> float:
+        """Lowest target, in Celsius."""
+        if self._fahrenheit_ui():
+            return TemperatureConverter.convert(
+                MIN_TEMP_F, UnitOfTemperature.FAHRENHEIT, UnitOfTemperature.CELSIUS
+            )
+        return MIN_TEMP_C
+
+    @property
+    def max_temp(self) -> float:
+        """Highest target, in Celsius."""
+        if self._fahrenheit_ui():
+            return TemperatureConverter.convert(
+                MAX_TEMP_F, UnitOfTemperature.FAHRENHEIT, UnitOfTemperature.CELSIUS
+            )
+        return MAX_TEMP_C
 
     async def _run(self, coro: Any) -> None:
         try:

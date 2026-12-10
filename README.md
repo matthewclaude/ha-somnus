@@ -58,7 +58,9 @@ One device, **Somnus**, with:
   or cools the water toward one target, so there is no separate heat or cool
   mode.
 - **Target temperature**: 12 to 42 °C in 1 °C steps. If Home Assistant is set to
-  Fahrenheit, it converts for you.
+  Fahrenheit, the range is the Somnus app's 54 to 108 °F in 1 °F steps, and
+  Home Assistant converts to Celsius for the pad (54 °F is sent as 12.2 °C,
+  108 °F as 42.2 °C).
 - **Current temperature** is empty until the pad has its first reading after
   power-up.
 - The pad is polled every 30 seconds, and again right after each command. If

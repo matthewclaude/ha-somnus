@@ -27,6 +27,10 @@ SIDE_1: Final = 1
 MIN_TEMP_C: Final = 12.0
 MAX_TEMP_C: Final = 42.0
 TEMP_STEP_C: Final = 1.0
+# With Home Assistant in Fahrenheit, the Somnus app's range: 54-108 F,
+# i.e. 12.2-42.2 C, still inside what the pad accepts.
+MIN_TEMP_F: Final = 54.0
+MAX_TEMP_F: Final = 108.0
 
 MANUFACTURER: Final = "Somnus"
 MODEL: Final = "Somnus Pad"

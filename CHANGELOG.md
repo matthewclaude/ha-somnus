@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - unreleased
+
+### Fixed
+
+- Home Assistant 2026.11 no longer logs "SomnusClimate provides the deprecated
+  _attr_temperature_unit". The climate entity now uses the native temperature
+  API (`native_temperature_unit`, `native_current_temperature`,
+  `native_target_temperature`). Home Assistant releases before 2026.11, which
+  only know the old names, still work through a small bridge that is left
+  out on 2026.11 and later. Nothing changes in Celsius.
+- With Home Assistant set to Fahrenheit, the target range is now the Somnus
+  app's 54 to 108 °F instead of 53.6 to 107.6 °F. Celsius stays 12 to 42 °C.
+  54 °F reaches the pad as 12.2 °C and 108 °F as 42.2 °C, inside the pad's
+  12.0 to 42.3 °C.
+
 ## [0.1.0] - unreleased
 
 ### Added
