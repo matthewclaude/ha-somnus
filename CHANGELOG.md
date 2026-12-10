@@ -19,6 +19,7 @@ All notable changes to this project are documented here. The format follows
   startup. It points to **Enable Local API** and the **Device Local IP
   Address** on the Somnus app's Local API screen and is removed automatically
   on the first successful poll. Shorter outages never raise it.
+- Integration icon (shown on Home Assistant 2026.3 and later).
 
 ### Changed
 

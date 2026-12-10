@@ -14,6 +14,8 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # The "brands" check needs a PR to home-assistant/brands first.
-          # Remove this line once that is merged.
+          # Icons now ship in the integration's own brand/ folder
+          # (custom_components/somnus/brand/, loaded by HA 2026.3 and later),
+          # so the HACS "brands" check (home-assistant/brands) is skipped
+          # deliberately.
           ignore: brands

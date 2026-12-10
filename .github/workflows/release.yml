@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release-zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches manifest version
+        run: |
+          tag_version="${TAG#v}"
+          manifest_version="$(python3 -c 'import json; print(json.load(open("custom_components/somnus/manifest.json"))["version"])')"
+          if [ "$tag_version" != "$manifest_version" ]; then
+            echo "::error::Release tag '$TAG' (version '$tag_version') does not match \"version\": \"$manifest_version\" in custom_components/somnus/manifest.json. Bump the manifest or retag the release."
+            exit 1
+          fi
+          echo "Tag $TAG matches manifest version $manifest_version."
+
+      - name: Build somnus.zip
+        run: |
+          cd custom_components/somnus
+          zip -r "$GITHUB_WORKSPACE/somnus.zip" . -x '*__pycache__*' '*.pyc'
+          cd "$GITHUB_WORKSPACE"
+          unzip -l somnus.zip
+
+      - name: Upload somnus.zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" somnus.zip --clobber
