@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.2] - unreleased
+## [0.1.2] - 2026-12-10
 
 ### Added
 
@@ -30,7 +30,7 @@ All notable changes to this project are documented here. The format follows
   `..._side_b` entity IDs. Side A is assumed to be the API's `side0`; this is
   not yet confirmed by a dual-zone owner.
 
-## [0.1.1] - unreleased
+## [0.1.1] - not released separately (shipped in 0.1.2)
 
 ### Changed
 
@@ -56,7 +56,7 @@ All notable changes to this project are documented here. The format follows
   54 °F reaches the pad as 12.2 °C and 108 °F as 42.2 °C, inside the pad's
   12.0 to 42.3 °C.
 
-## [0.1.0] - unreleased
+## [0.1.0] - not released separately (shipped in 0.1.2)
 
 ### Added
 
