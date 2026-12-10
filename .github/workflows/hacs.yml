@@ -1,0 +1,19 @@
+name: HACS validation
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # The "brands" check needs a PR to home-assistant/brands first.
+          # Remove this line once that is merged.
+          ignore: brands

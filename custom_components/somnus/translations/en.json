@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your Somnus pad",
+        "description": "Turn on Local API in the Somnus app first, then enter the pad's address on your network.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "bed_mode": "Bed mode"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the pad, for example 192.168.1.50.",
+          "port": "Local API port. The pad uses 8080 unless you changed it.",
+          "bed_mode": "Must match the One Bed / Dual Sides setting in the Somnus app. The pad cannot report it."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the pad's address",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the pad.",
+          "port": "Local API port. The pad uses 8080 unless you changed it."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Can't connect to the pad. Check the address and port, and that the pad is powered and on the same network.",
+      "invalid_response": "Something answered at this address, but it is not a Somnus pad's Local API. Make sure Local API is turned on in the Somnus app.",
+      "unknown": "Unexpected error. See the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This pad is already set up.",
+      "reconfigure_successful": "The pad's address was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bed mode",
+        "data": {
+          "bed_mode": "Bed mode"
+        },
+        "data_description": {
+          "bed_mode": "Must match the One Bed / Dual Sides setting in the Somnus app."
+        }
+      }
+    }
+  },
+  "selector": {
+    "bed_mode": {
+      "options": {
+        "single": "One Bed (one zone)",
+        "dual": "Dual Sides (two zones)"
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "side_1": {
+        "name": "Side 1"
+      },
+      "side_2": {
+        "name": "Side 2"
+      }
+    },
+    "binary_sensor": {
+      "water_low": {
+        "name": "Water low"
+      },
+      "side_1_water_low": {
+        "name": "Side 1 water low"
+      },
+      "side_2_water_low": {
+        "name": "Side 2 water low"
+      },
+      "pad_error": {
+        "name": "Pad error"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Could not read the pad's state: {error}"
+    },
+    "command_failed": {
+      "message": "The pad did not accept the command: {error}"
+    }
+  }
+}

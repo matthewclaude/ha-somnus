@@ -1,0 +1,6 @@
+# Python 3.12 resolves to pytest-homeassistant-custom-component 0.13.205
+# (Home Assistant 2025.1.4). Newer HA releases need a newer Python.
+pytest-homeassistant-custom-component
+# pycares 5.x starts a background thread that HA 2025.1's test harness
+# reports as a lingering thread; HA 2025.1 itself shipped with pycares 4.x.
+pycares==4.4.0
