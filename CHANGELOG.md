@@ -21,6 +21,8 @@ All notable changes to this project are documented here. The format follows
   Entity IDs are unchanged.
 - HACS validation now runs every check, including brands (the icon in the
   integration's brand folder).
+- README: install and removal steps now cover the Marketplace (Home Assistant
+  2026.11 and later) as well as HACS.
 
 ## [0.1.2] - 2026-12-10
 

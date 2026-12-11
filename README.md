@@ -26,7 +26,19 @@ used.
    Sides**. You will need to choose the same thing in Home Assistant, because
    the pad does not report it.
 
-## Install with HACS
+## Install from the Marketplace
+
+Home Assistant 2026.11 and later has HACS built in as the **Marketplace**. On
+older versions, install HACS first and follow the HACS steps.
+
+### Marketplace — Home Assistant 2026.11 and later
+
+1. Go to **Settings → Marketplace** and choose **Add from link**.
+2. Paste `https://github.com/matthewclaude/ha-somnus` and choose **Add**.
+3. Find **Somnus** in the Marketplace and install it.
+4. Restart Home Assistant.
+
+### HACS — Home Assistant 2026.10 and earlier
 
 1. In Home Assistant open **HACS**, then the three-dot menu, then **Custom
    repositories**.
@@ -246,8 +258,9 @@ Somnus Lab), not from Home Assistant.
 1. Go to **Settings → Devices & services** and open **Somnus**. Open the
    three-dot menu next to the pad and choose **Delete**. This removes the
    device, its entities and any "Can't reach the Somnus pad" notice.
-2. To remove the code as well, open **HACS**, find **Somnus**, open its
-   three-dot menu and choose **Remove**. Then restart Home Assistant.
+2. To remove the code as well, open the Marketplace (or HACS on Home Assistant
+   2026.10 and earlier), find **Somnus**, open its three-dot menu and choose
+   **Uninstall** (**Remove** in HACS). Then restart Home Assistant.
 
 Removing the integration changes nothing on the pad: it keeps running at its
 last setting. Automations, scripts and dashboard cards that used its entities
