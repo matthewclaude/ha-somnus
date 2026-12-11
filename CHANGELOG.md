@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Device page shows the manufacturer as Somnus Lab and the model as Sleep Pad.
+  Entity IDs are unchanged.
+
 ## [0.1.2] - 2026-12-10
 
 ### Added

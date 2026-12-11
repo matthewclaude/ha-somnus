@@ -37,5 +37,5 @@ MAX_TEMP_F: Final = 108.0
 ISSUE_UNREACHABLE: Final = "pad_unreachable"
 UNREACHABLE_ISSUE_AFTER: Final = timedelta(minutes=60)
 
-MANUFACTURER: Final = "Somnus"
-MODEL: Final = "Somnus Pad"
+MANUFACTURER: Final = "Somnus Lab"
+MODEL: Final = "Sleep Pad"

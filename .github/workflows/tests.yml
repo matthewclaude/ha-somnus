@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Oldest supported Home Assistant: what requirements_test.txt
+          # resolves to on Python 3.12 (Home Assistant 2025.1.4), pinned so a
+          # future release cannot change it silently.
+          - name: HA 2025.1 (minimum)
+            python: "3.12"
+            install: >-
+              -r requirements_test.txt
+              pytest-homeassistant-custom-component==0.13.205
+          # Newest pytest-homeassistant-custom-component on PyPI when this was
+          # written (Home Assistant 2026.10.4, Requires-Python >=3.14).
+          # requirements_test.txt is not used here: its pycares==4.4.0 pin is
+          # only for HA 2025.1 and conflicts with aiodns 4.x (pycares>=5).
+          - name: HA latest
+            python: "3.14"
+            install: pytest-homeassistant-custom-component==0.13.375
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install test requirements
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ${{ matrix.install }}
+
+      - name: Run tests
+        run: python -m pytest

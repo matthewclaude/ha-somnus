@@ -1,10 +1,11 @@
 # Somnus for Home Assistant
 
-Control a Somnus sleep pad from Home Assistant over your home network: turn it
-on and off, set the water temperature, and see when the water is low or the pad
-reports an error. It talks to the pad's own Local API. No cloud account is used.
+Control a Somnus Lab Sleep Pad from Home Assistant over your home network: turn
+it on and off, set the water temperature, and see when the water is low or the
+pad reports an error. It talks to the pad's own Local API. No cloud account is
+used.
 
-> **Not affiliated with, endorsed by, or supported by Somnus.** This is an
+> **Not affiliated with, endorsed by, or supported by Somnus Lab.** This is an
 > independent community project.
 >
 > **Hobby project.** There is no setup support. Bug reports are welcome through

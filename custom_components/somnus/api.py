@@ -1,4 +1,4 @@
-"""Minimal async client for the Somnus Pad Local HTTP API (v0.1.0 Beta).
+"""Minimal async client for the Somnus Lab Sleep Pad Local HTTP API (v0.1.0 Beta).
 
 Endpoints used, and nothing else:
 
