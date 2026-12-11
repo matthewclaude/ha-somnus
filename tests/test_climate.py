@@ -18,12 +18,14 @@ from homeassistant.components.climate import (
     SERVICE_TURN_ON,
     HVACMode,
 )
-from homeassistant.const import ATTR_ENTITY_ID, ATTR_TEMPERATURE
+from homeassistant.const import ATTR_ENTITY_ID, ATTR_TEMPERATURE, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers.entity_platform import async_get_platforms
 from homeassistant.util.unit_system import US_CUSTOMARY_SYSTEM
 
 from custom_components.somnus import climate as somnus_climate
+from custom_components.somnus.const import DOMAIN
 
 from .conftest import (
     POWER_URL,
@@ -232,9 +234,30 @@ def test_entity_provides_native_api_only() -> None:
     assert somnus_climate.SomnusClimate in entity_classes
     for klass in entity_classes:
         assert DEPRECATED_CLIMATE_MEMBERS.isdisjoint(vars(klass)), klass
-    assert vars(somnus_climate.SomnusClimate)["_attr_native_temperature_unit"] == "°C"
+    # HA 2026.12+ wraps cached _attr_ values in a property, so the value is
+    # checked on an instance in the test below.
+    assert "_attr_native_temperature_unit" in vars(somnus_climate.SomnusClimate)
     assert "native_current_temperature" in vars(somnus_climate.SomnusClimate)
     assert "native_target_temperature" in vars(somnus_climate.SomnusClimate)
+
+
+async def test_entity_native_temperature_unit_is_celsius(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, single_entry
+) -> None:
+    """The live climate entity reports Celsius as its native unit."""
+    mock_pad(aioclient_mock, load_fixture("state_real.json"))
+    await setup_entry(hass, single_entry)
+    # async_get_platforms is a public helper on HA 2025.1 and newer, so no
+    # version-specific hass.data key is needed to reach the entity object.
+    entities = [
+        platform.entities["climate.somnus"]
+        for platform in async_get_platforms(hass, DOMAIN)
+        if platform.domain == CLIMATE_DOMAIN
+    ]
+    assert len(entities) == 1
+    entity = entities[0]
+    assert isinstance(entity, somnus_climate.SomnusClimate)
+    assert entity.native_temperature_unit == UnitOfTemperature.CELSIUS
 
 
 def test_bridge_only_on_pre_native_ha() -> None:
