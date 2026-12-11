@@ -3,6 +3,8 @@ name: Tests
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "0 0 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -24,13 +26,18 @@ jobs:
             install: >-
               -r requirements_test.txt
               pytest-homeassistant-custom-component==0.13.205
-          # Newest pytest-homeassistant-custom-component on PyPI when this was
-          # written (Home Assistant 2026.10.4, Requires-Python >=3.14).
+          # Newest Home Assistant, through Home Assistant's own
+          # pytest-homeassistant package (its version is the HA version).
+          # pytest-homeassistant-custom-component is frozen at Home Assistant
+          # 2026.10.4, so it can't test newer releases. Unpinned on purpose:
+          # the weekly scheduled run catches a Home Assistant release that
+          # breaks the integration. pytest-homeassistant does not bring
+          # pytest-cov, so it is installed here.
           # requirements_test.txt is not used here: its pycares==4.4.0 pin is
           # only for HA 2025.1 and conflicts with aiodns 4.x (pycares>=5).
-          - name: HA latest
+          - name: HA newest
             python: "3.14"
-            install: pytest-homeassistant-custom-component==0.13.375
+            install: pytest-homeassistant pytest-cov
     steps:
       - uses: actions/checkout@v4
 
@@ -43,5 +50,20 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ${{ matrix.install }}
 
+      - name: Show Home Assistant version
+        run: |
+          python --version
+          python -c "import homeassistant.const as c; print(c.__version__)"
+          py_version="$(python -c 'import platform; print(platform.python_version())')"
+          ha_version="$(python -c 'import homeassistant.const as c; print(c.__version__)')"
+          echo "Home Assistant ${ha_version} on Python ${py_version}" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Run tests
-        run: python -m pytest
+        run: python -m pytest --cov --cov-report=term-missing
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f .coverage ]; then
+            python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+          fi

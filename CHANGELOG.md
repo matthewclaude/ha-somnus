@@ -6,10 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Entity icons: a water drop for Water low (an alert drop when the water is
+  low), a check or alert octagon for Pad error, a water thermometer for Water
+  temperature and a thermostat for Target temperature. Climate entities keep
+  Home Assistant's thermostat icon.
+- README sections for new users: automation examples, known limits, and how
+  to remove the integration.
+
 ### Changed
 
 - Device page shows the manufacturer as Somnus Lab and the model as Sleep Pad.
   Entity IDs are unchanged.
+- HACS validation now runs every check, including brands (the icon in the
+  integration's brand folder).
 
 ## [0.1.2] - 2026-12-10
 

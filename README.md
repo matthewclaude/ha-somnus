@@ -110,6 +110,89 @@ display names changed: existing entities keep their entity IDs (for example
 Choosing Dual Sides on a pad that is set to One Bed can turn on or change both
 sides at once. Keep the setting the same as in the Somnus app.
 
+## Automation examples
+
+The integration adds no actions of its own. Use Home Assistant's standard
+climate actions (`climate.turn_on`, `climate.turn_off`,
+`climate.set_hvac_mode` and `climate.set_temperature`) on the climate entity.
+
+The examples use the One Bed entity IDs. With Dual Sides, use
+`climate.somnus_side_a` or `climate.somnus_side_b`, and
+`binary_sensor.somnus_side_a_water_low` or
+`binary_sensor.somnus_side_b_water_low`. To use one, create a new automation
+(**Settings → Automations & scenes → Create automation**), open the three-dot
+menu, choose **Edit in YAML**, and paste it in.
+
+### Get the bed ready at bedtime
+
+Sets the target temperature and turns the pad on in one step.
+
+```yaml
+alias: Somnus — get the bed ready at bedtime
+triggers:
+  - trigger: time
+    at: "21:30:00"
+actions:
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.somnus
+    data:
+      hvac_mode: heat_cool
+      temperature: 27
+```
+
+Temperatures are in the unit Home Assistant is set to. 27 is °C; with Home
+Assistant in Fahrenheit, use a °F value such as 80.
+
+### Turn the pad off in the morning
+
+```yaml
+alias: Somnus — turn off in the morning
+triggers:
+  - trigger: time
+    at: "07:00:00"
+actions:
+  - action: climate.turn_off
+    target:
+      entity_id: climate.somnus
+```
+
+### Tell me when the water is low
+
+Waits five minutes so a single odd reading doesn't send a message. Replace
+`notify.notify` with your phone's notify action, such as
+`notify.mobile_app_your_phone`.
+
+```yaml
+alias: Somnus — water low
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.somnus_water_low
+    to: "on"
+    for:
+      minutes: 5
+actions:
+  - action: notify.notify
+    data:
+      title: Somnus
+      message: The Somnus pad reports that its water is low.
+```
+
+### Tell me when the pad reports an error
+
+```yaml
+alias: Somnus — pad error
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.somnus_pad_error
+    to: "on"
+actions:
+  - action: notify.notify
+    data:
+      title: Somnus
+      message: The Somnus pad reports an error. Check the Somnus app for details.
+```
+
 ## Repairs notice
 
 If Home Assistant cannot reach the pad for more than an hour without a break,
@@ -125,6 +208,51 @@ it; the entities just show as unavailable until the pad is back.
 **Download diagnostics** on the device page gives the pad's last state and the
 integration's settings, with the pad's address removed. Attach it to bug
 reports.
+
+## Known limits
+
+Most of these come from the pad's Local API (version 0.1.0, marked Beta by
+Somnus Lab), not from Home Assistant.
+
+- **Bed mode isn't reported.** The pad can't tell Home Assistant whether it is
+  set to One Bed or Dual Sides, so you choose it during setup and need to keep
+  it matching the Somnus app.
+- **Side A and Side B are unconfirmed.** Side A is assumed to be the API's
+  `side0`. This has not been checked on a dual-zone pad yet.
+- **On, off and a target only.** The API doesn't say whether the pad is
+  heating, cooling or idle, so the climate entity shows no current action.
+  Turbo and the Somnus app's schedules aren't in the API either, so Home
+  Assistant can't start Turbo or see or change a schedule. Changes a schedule
+  makes show up at the next poll.
+- **Water is low or not low.** There is no level reading. **Pad error** is a
+  single on/off with no error code; the Somnus app has the details.
+- **No discovery.** You enter the pad's address by hand, and the pad reports no
+  serial number, so Home Assistant knows it only by that address. If the
+  address changes, use **Reconfigure**. A DHCP reservation in your router
+  avoids this.
+- **Up to 30 seconds' delay.** Changes made in the Somnus app or on the pad
+  show up at the next poll.
+- **No password on the Local API.** It uses plain HTTP with no sign-in, so any
+  device on your home network can control the pad while **Enable Local API**
+  is on. That is how the pad's API works; the integration can't add a
+  password.
+- **Home Assistant 2025.1 or later** is needed.
+- **The Local API is Beta.** A firmware update from Somnus Lab could change
+  it. If the integration stops working after a pad update, please open an
+  issue.
+
+## Remove the integration
+
+1. Go to **Settings → Devices & services** and open **Somnus**. Open the
+   three-dot menu next to the pad and choose **Delete**. This removes the
+   device, its entities and any "Can't reach the Somnus pad" notice.
+2. To remove the code as well, open **HACS**, find **Somnus**, open its
+   three-dot menu and choose **Remove**. Then restart Home Assistant.
+
+Removing the integration changes nothing on the pad: it keeps running at its
+last setting. Automations, scripts and dashboard cards that used its entities
+show them as unavailable until you change or remove them. If nothing else uses
+the Local API, you can switch off **Enable Local API** in the Somnus app.
 
 ## License
 

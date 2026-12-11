@@ -1,0 +1,30 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "water_low": {
+        "default": "mdi:water-check",
+        "state": { "on": "mdi:water-alert" }
+      },
+      "side_a_water_low": {
+        "default": "mdi:water-check",
+        "state": { "on": "mdi:water-alert" }
+      },
+      "side_b_water_low": {
+        "default": "mdi:water-check",
+        "state": { "on": "mdi:water-alert" }
+      },
+      "pad_error": {
+        "default": "mdi:check-circle-outline",
+        "state": { "on": "mdi:alert-octagon" }
+      }
+    },
+    "sensor": {
+      "water_temperature": { "default": "mdi:thermometer-water" },
+      "target_temperature": { "default": "mdi:thermostat" },
+      "side_a_water_temperature": { "default": "mdi:thermometer-water" },
+      "side_a_target_temperature": { "default": "mdi:thermostat" },
+      "side_b_water_temperature": { "default": "mdi:thermometer-water" },
+      "side_b_target_temperature": { "default": "mdi:thermostat" }
+    }
+  }
+}

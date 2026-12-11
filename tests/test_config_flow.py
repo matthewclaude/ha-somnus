@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import aiohttp
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from .ha_compat import AiohttpClientMocker
 
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PORT

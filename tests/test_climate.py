@@ -6,7 +6,7 @@ import importlib
 
 import aiohttp
 import pytest
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from .ha_compat import AiohttpClientMocker
 
 from homeassistant.components.climate import (
     ATTR_HVAC_MODE,
